@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result | Fraud Detection</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="premium-body">
+    <div class="glass-wrapper result-wrapper">
+        <header class="header">
+            <h1 class="title">💳 Fraud Detection Result</h1>
+            <button id="modeToggle" class="toggle-btn">🌙 Dark Mode</button>
+        </header>
+
+        <div class="premium-card result-card">
+            <h2 class="result-text">{{ prediction }}</h2>
+            <a href="/" class="submit-btn premium-btn">🔙 Back</a>
+        </div>
+    </div>
+
+    <!-- Inline Script for Dark/Light Mode -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const toggleBtn = document.getElementById('modeToggle');
+            const body = document.body;
+            
+            console.log("Dark mode script loaded!");
+            
+            // Load saved preference
+            if (localStorage.getItem('darkMode') === 'true') {
+                body.classList.add('dark-mode');
+                toggleBtn.textContent = '☀️ Light Mode';
+            }
+            
+            // Toggle functionality
+            toggleBtn.addEventListener('click', function() {
+                body.classList.toggle('dark-mode');
+                
+                if(body.classList.contains('dark-mode')) {
+                    toggleBtn.textContent = '☀️ Light Mode';
+                    localStorage.setItem('darkMode', 'true');
+                } else {
+                    toggleBtn.textContent = '🌙 Dark Mode';
+                    localStorage.setItem('darkMode', 'false');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+/* Global Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f0f4f8;
+    color: #111;
+    transition: background 0.3s, color 0.3s;
+}
+.premium-body.dark-mode {
+    background: #121212;
+    color: #f0f4f8;
+}
+
+/* Glass Wrapper */
+.glass-wrapper {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+.title {
+    font-size: 2rem;
+    font-weight: bold;
+}
+.toggle-btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #007bff;
+    color: #fff;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+.toggle-btn:hover {
+    background: #0056b3;
+}
+
+/* Form Card */
+.form-box, .premium-card, .result-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    transition: background 0.3s, color 0.3s;
+}
+.premium-body.dark-mode .form-box, 
+.premium-body.dark-mode .premium-card {
+    background: rgba(0,0,0,0.5);
+}
+
+.form-title, .section-title {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.input-group, .field {
+    margin-bottom: 15px;
+}
+.input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    transition: border 0.3s;
+    background: white;
+    color: black;
+}
+.premium-body.dark-mode .input {
+    background: #333;
+    color: white;
+    border: 1px solid #555;
+}
+.input:focus {
+    border: 2px solid #007bff;
+    outline: none;
+}
+
+/* Improved Grid Layout */
+.premium-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.premium-field {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.premium-body.dark-mode .premium-field {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.premium-field:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.premium-field label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+.premium-field .input {
+    background: transparent;
+    border: 1px solid #ddd;
+    color: inherit;
+}
+
+.premium-body.dark-mode .premium-field .input {
+    border: 1px solid #555;
+    color: #fff;
+}
+
+/* Grid for other elements */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 15px;
+}
+
+.submit-btn, .premium-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: #28a745;
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+    text-align: center;
+    display: inline-block;
+    text-decoration: none;
+}
+.submit-btn:hover, .premium-btn:hover {
+    background: #1e7e34;
+}
+
+/* Result Text */
+.result-text {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .premium-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .premium-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .header {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .title {
+        font-size: 1.5rem;
+    }
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fraud Detection | Premium UI</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body class="premium-body">
+    <div class="glass-wrapper">
+        <header class="header">
+            <h1 class="title">💳 Credit Card Fraud Detection</h1>
+            <button id="modeToggle" class="toggle-btn">🌙 Dark Mode</button>
+        </header>
+
+        <form action="/predict" method="POST" class="form-box premium-card">
+            <h2 class="form-title">Enter Transaction Details</h2>
+
+            <!-- Buttons at Top -->
+            <div style="display:flex; gap:10px; margin-bottom:15px;">
+                <button type="button" id="autoFillBtn" class="submit-btn premium-btn">✨ Auto-Fill</button>
+                <button type="button" id="clearBtn" class="submit-btn premium-btn" style="background:#dc3545;">🧹 Clear</button>
+            </div>
+
+            <div class="input-group">
+                <label>⏱ Time</label>
+                <input type="number" step="any" name="Time" class="input" />
+            </div>
+
+            <div class="input-group">
+                <label>💲 Amount</label>
+                <input type="number" step="any" name="Amount" class="input" />
+            </div>
+
+            <h3 class="section-title">📊 V1 - V28 Features</h3>
+
+            <div class="grid premium-grid">
+                <script>
+                    for (let i = 1; i <= 28; i++) {
+                        document.write(`
+                            <div class='field premium-field'>
+                                <label>V${i}</label>
+                                <input type="number" step="any" name="V${i}" class="input" />
+                            </div>
+                        `);
+                    }
+                </script>
+            </div>
+
+            <button type="submit" class="submit-btn premium-btn">🚀 Predict</button>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const toggleBtn = document.getElementById('modeToggle');
+            const body = document.body;
+
+            // Dark/Light Mode
+            if (localStorage.getItem('darkMode') === 'true') {
+                body.classList.add('dark-mode');
+                toggleBtn.textContent = '☀️ Light Mode';
+            }
+
+            toggleBtn.addEventListener('click', function() {
+                body.classList.toggle('dark-mode');
+                if(body.classList.contains('dark-mode')) {
+                    toggleBtn.textContent = '☀️ Light Mode';
+                    localStorage.setItem('darkMode', 'true');
+                } else {
+                    toggleBtn.textContent = '🌙 Dark Mode';
+                    localStorage.setItem('darkMode', 'false');
+                }
+            });
+
+            // Auto-Fill Function with Negative & Positive Numbers
+            function autoFillForm() {
+                document.querySelector('input[name="Time"]').value = Math.floor(Math.random() * 20001 - 10000);
+                document.querySelector('input[name="Amount"]').value = Math.floor(Math.random() * 501 - 250);
+
+                for (let i = 1; i <= 28; i++) {
+                    let input = document.querySelector(`input[name="V${i}"]`);
+                    if(input) {
+                        input.value = (Math.random() * 20 - 10).toFixed(2);
+                    }
+                }
+            }
+
+            // Clear Function to reset all fields
+            function clearForm() {
+                document.querySelector('input[name="Time"]').value = '';
+                document.querySelector('input[name="Amount"]').value = '';
+                for (let i = 1; i <= 28; i++) {
+                    let input = document.querySelector(`input[name="V${i}"]`);
+                    if(input) input.value = '';
+                }
+            }
+
+            // Buttons
+            document.getElementById('autoFillBtn').addEventListener('click', autoFillForm);
+            document.getElementById('clearBtn').addEventListener('click', clearForm);
+        });
+    </script>
+</body>
+</html>
